@@ -15,6 +15,9 @@
 
 ---
 
+> [!NOTE]
+> **AI disclaimer:** This project, including its code and documentation, is written with AI (Claude Sonnet 5.6). It can contain mistakes, so check the code before you rely on it.
+
 Material Island turns the camera cutout into a capsule that shows what is going on: a running timer, the current song, a download, the charger. A tap opens a card with details and controls. The app finds the camera by itself, takes its colors from the system theme and works without an internet connection.
 
 ---
