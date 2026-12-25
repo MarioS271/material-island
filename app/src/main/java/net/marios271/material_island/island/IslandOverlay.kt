@@ -43,8 +43,10 @@ data class IslandEnvironment(
     val screenOn: Boolean = true,
     val locked: Boolean = false,
     val shadeOpen: Boolean = false,
-    /** Counts configuration changes, so that new system colors get applied. */
+    /** Counts configuration changes. */
     val configuration: Int = 0,
+    /** Fingerprint of the system colors, so that the island follows the theme. */
+    val colors: Int = 0,
     /** Language tags of the app, so that a change of language redraws the island. */
     val languages: String = "",
 )
@@ -107,7 +109,9 @@ class IslandOverlay(
         container.setViewTreeSavedStateRegistryOwner(this)
         val content = ComposeView(service).apply {
             setContent {
-                val localized = remember(environment.languages, environment.configuration) { service.localized() }
+                val localized = remember(environment.languages, environment.configuration, environment.colors) {
+                    service.localized()
+                }
                 CompositionLocalProvider(
                     LocalContext provides localized,
                     LocalResources provides localized.resources,
@@ -139,8 +143,18 @@ class IslandOverlay(
             fullscreen = !insets.isVisible(WindowInsets.Type.statusBars()),
             locked = keyguard.isKeyguardLocked,
             languages = service.appLocales().toLanguageTags(),
+            colors = systemColors(),
         )
     }
+
+    // A change of the theme does not reliably reach a service, so the colors themselves are compared.
+    private fun systemColors() = intArrayOf(
+        android.R.color.system_accent1_200,
+        android.R.color.system_accent2_200,
+        android.R.color.system_accent3_200,
+        android.R.color.system_neutral1_900,
+        android.R.color.system_neutral2_700,
+    ).map(service::getColor).hashCode()
 
     fun setShadeOpen(open: Boolean) {
         if (environment.shadeOpen == open) return
@@ -170,6 +184,7 @@ class IslandOverlay(
     private fun readEnvironment() = IslandEnvironment(
         geometry = CutoutGeometry.read(service),
         languages = service.appLocales().toLanguageTags(),
+        colors = systemColors(),
         landscape = service.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE,
     )
 

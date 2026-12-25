@@ -110,7 +110,7 @@ fun IslandRoot(
         }
     }
 
-    MaterialIslandTheme(darkTheme = true) {
+    MaterialIslandTheme(darkTheme = true, systemColors = environment.colors) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val density = LocalDensity.current
             val haptics = LocalHapticFeedback.current
