@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The holes are cut out, so the shape also works as a themed icon. -->
+    <path android:fillColor="#FF1B1338" android:fillType="evenOdd"
+        android:pathData="M41,41h26a13,13 0 0 1 0,26h-26a13,13 0 0 1 0,-26z M54,47.5a6.5,6.5 0 1 0 0.01,0z M35.5,54a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z M64,50h2.4v8h-2.4z M68.4,47.5h2.4v13h-2.4z" />
+</vector>
