@@ -24,6 +24,12 @@ import net.marios271.material_island.core.accentColor
 import net.marios271.material_island.core.toCover
 import net.marios271.material_island.core.toImage
 
+/**
+ * Play services and Google Home offer remote controls for everything that is being cast in the
+ * network. What the phone casts itself has its session in the app that sends it.
+ */
+private val CastRemoteControls = setOf("com.google.android.gms", "com.google.android.apps.chromecast.app")
+
 /** Follows the media session that is playing. Requires notification access. */
 class MediaMonitor(private val context: Context, private val listener: ComponentName, private val scope: CoroutineScope) {
     private val sessions = context.getSystemService(MediaSessionManager::class.java)
@@ -52,7 +58,7 @@ class MediaMonitor(private val context: Context, private val listener: Component
     private fun attach(controllers: List<MediaController>) {
         callbacks.forEach { (controller, callback) -> controller.unregisterCallback(callback) }
         callbacks.clear()
-        controllers.forEach { controller ->
+        controllers.filterNot { it.packageName in CastRemoteControls }.forEach { controller ->
             val callback = object : MediaController.Callback() {
                 override fun onPlaybackStateChanged(state: PlaybackState?) = publish()
                 override fun onMetadataChanged(metadata: MediaMetadata?) = publish()
@@ -76,9 +82,8 @@ class MediaMonitor(private val context: Context, private val listener: Component
             IslandController.setMedia(null)
             return
         }
-        // Repeated callbacks while paused must not restart the timeout that hides paused media.
-        val shown = IslandController.currentMedia
-        if (!state.isActive && shown == null) return
+        // Media that was already paused when the island first saw it is not worth showing.
+        if (!state.isActive && IslandController.currentMedia == null) return
         current = controller
         loadArt(metadata, title)
         IslandController.setMedia(

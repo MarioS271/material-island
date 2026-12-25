@@ -73,7 +73,6 @@ fun keptSelection(selected: String?, before: List<String>, now: List<String>): S
 
 /** Single source of truth for the island. All calls have to come from the main thread. */
 object IslandController {
-    private const val PAUSED_MEDIA_TIMEOUT_MS = 20_000L
     private const val BUDS_CARD_MS = 6_000L
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -86,7 +85,6 @@ object IslandController {
     private val ui = MutableStateFlow(IslandUi())
 
     private var dismissJob: Job? = null
-    private var mediaTimeoutJob: Job? = null
     private var knownKeys = emptyList<String>()
 
     lateinit var state: StateFlow<IslandState>
@@ -107,16 +105,9 @@ object IslandController {
 
     // region Sources
 
+    /** Paused media stays for as long as its player keeps the session. */
     fun setMedia(item: MediaItem?) {
-        mediaTimeoutJob?.cancel()
         media.value = item
-        if (item != null && !item.isPlaying) {
-            mediaTimeoutJob = scope.launch {
-                delay(PAUSED_MEDIA_TIMEOUT_MS)
-                while (ui.value.expanded) delay(1_000)
-                media.value = null
-            }
-        }
     }
 
     fun setProgress(item: ProgressItem) = progress.update { list ->

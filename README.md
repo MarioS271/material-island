@@ -33,7 +33,7 @@ Ongoing activities stay in the capsule. Their order of importance decides which 
 | Card | What it shows |
 |:-----|:--------------|
 | **Timer and stopwatch** | Running time and the buttons of the clock app (Google Clock and AOSP Clock) |
-| **Music and video** | Cover, progress and player controls |
+| **Music and video** | Cover, progress and player controls, also while paused. Casts that the phone does not send itself are left out |
 | **Downloads and progress** | Running tasks with a progress bar |
 | **Screen recording** | Duration and stop button |
 | **Charging** | Power, voltage, current, temperature and time left |
