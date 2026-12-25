@@ -6,6 +6,8 @@
 
 **A Material 3 Expressive island around the front camera of Android phones: live activities, status events and quick controls in one capsule.**
 
+Made primarily for Google Pixel phones, and tested with a Pixel 9a and Pixel Buds Pro.
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 ![Android](https://img.shields.io/badge/Android-12+-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
@@ -77,7 +79,7 @@ Earbuds that speak [Google Fast Pair](https://developers.google.com/nearby/fast-
 
 ## Requirements
 
-- A phone with Android 12 or newer and a camera cutout. The app is tested on a Pixel 9a.
+- A phone with Android 12 or newer and a camera cutout.
 - To build: an Android SDK with platform 37.2 and a JDK to start Gradle. The Gradle daemon runs on JDK 25, which Gradle downloads if it is missing.
 
 ## Building
